@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CiviSync Official Documentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* PDF PRINT RESET & A4 SETUP */
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e3a8a;
+            --accent: #8b5cf6;
+            --success: #10b981;
+            --text-dark: #0f172a;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+            --border: #e2e8f0;
+            --dark-bg-1: #0f172a;
+            --dark-bg-2: #1e293b;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: #e2e8f0; display: flex; flex-direction: column; align-items: center; padding: 2rem 0; gap: 2.5rem; }
+        
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            background: white;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            position: relative;
+            flex-shrink: 0;
+            border-radius: 4px;
+            animation: fadeUp 0.6s ease-out forwards;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* PRINT STYLES */
+        @media print {
+            body { background: white; padding: 0; gap: 0; }
+            .page { 
+                margin: 0; 
+                box-shadow: none; 
+                border-radius: 0; 
+                page-break-after: always; 
+                height: 297mm; 
+                max-height: 297mm; /* Strictly enforces A4 */
+                overflow: hidden; 
+                animation: none; 
+            }
+            @page { size: A4; margin: 0; }
+            
+            /* CRITICAL: Scales everything down slightly in print so heavy text pages fit perfectly without pushing the footer off screen */
+            html { font-size: 94%; }
+            .content { padding: 15mm 20mm !important; }
+        }
+
+        /* TYPOGRAPHY & LAYOUT */
+        .content { 
+            padding: 25mm 20mm; 
+            height: 100%; 
+            display: flex; 
+            flex-direction: column; 
+            flex-grow: 1;
+        }
+        h1 { font-size: 2.5rem; color: var(--text-dark); margin-bottom: 1rem; letter-spacing: -1px; }
+        h2 { font-size: 1.8rem; color: var(--primary); margin-bottom: 1rem; border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; }
+        h3 { font-size: 1.3rem; color: var(--text-dark); margin-bottom: 0.5rem; margin-top: 1.5rem; }
+        p { color: var(--text-light); line-height: 1.6; margin-bottom: 1rem; font-size: 0.95rem; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1rem; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+        
+        /* COVER PAGE STYLES */
+        .cover-page { background: linear-gradient(135deg, var(--dark-bg-1) 0%, var(--dark-bg-2) 100%); color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40mm; position: relative; overflow: hidden; }
+        .cover-page::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 100%; background: url('https://www.transparenttextures.com/patterns/cubes.png'); opacity: 0.05; z-index: 1; }
+        .cover-page::before { content: ''; position: absolute; top: -20%; left: -20%; width: 60%; height: 60%; background: radial-gradient(circle, var(--primary) 0%, transparent 70%); opacity: 0.15; filter: blur(60px); z-index: 1; }
+        .cover-content-wrapper { z-index: 2; position: relative; display: flex; flex-direction: column; align-items: center; }
+        .cover-logo { width: 130px; height: 130px; margin-bottom: 2rem; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3)); transition: transform 0.3s ease; }
+        .cover-logo:hover { transform: scale(1.05) rotate(-3deg); }
+        .cover-title { font-size: 4.2rem; font-weight: 800; margin-bottom: 1rem; color: #f8fafc; border: none; letter-spacing: -2px; text-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+        .cover-subtitle { font-size: 1.6rem; font-weight: 400; color: #94a3b8; margin-bottom: 4rem; letter-spacing: -0.5px; }
+        .cover-author { font-size: 1.1rem; font-weight: 600; padding: 1rem 2.5rem; background: rgba(0, 0, 0, 0.4); border-radius: 50px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); color: #cbd5e1; box-shadow: 0 4px 15px rgba(0,0,0,0.2); transition: all 0.3s ease; }
+        .cover-author:hover { background: rgba(0, 0, 0, 0.6); border-color: var(--primary); transform: translateY(-2px); }
+
+        /* COMPONENT STYLES & ANIMATIONS */
+        .feature-box { background: var(--bg-light); border-left: 4px solid var(--primary); padding: 1.25rem; border-radius: 0 8px 8px 0; margin-bottom: 1rem; transition: transform 0.3s ease, box-shadow 0.3s ease; border-right: 1px solid transparent; border-top: 1px solid transparent; border-bottom: 1px solid transparent; }
+        .feature-box:hover { transform: translateX(5px); box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-color: var(--border); border-left-color: var(--primary); background: white; }
+        .feature-box h4 { color: var(--text-dark); margin-bottom: 0.5rem; font-size: 1.1rem; }
+        .feature-box p { margin-bottom: 0; font-size: 0.9rem; }
+        
+        .step-list { list-style: none; counter-reset: steps; margin-bottom: 1rem; }
+        .step-list li { position: relative; padding-left: 3rem; margin-bottom: 1.25rem; transition: transform 0.2s ease; }
+        .step-list li:hover { transform: translateX(3px); }
+        .step-list li::before { counter-increment: steps; content: counter(steps); position: absolute; left: 0; top: -2px; width: 32px; height: 32px; background: var(--primary); color: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: bold; font-size: 0.9rem; box-shadow: 0 3px 8px rgba(37, 99, 235, 0.3); }
+
+        .badge { background: #eff6ff; color: #2563eb; padding: 5px 12px; border-radius: 50px; font-size: 0.8rem; font-weight: 700; display: inline-block; margin-bottom: 12px; border: 1px solid #bfdbfe; text-transform: uppercase; letter-spacing: 0.5px; }
+        .badge-purple { background: #ede9fe; color: #8b5cf6; border-color: #ddd6fe; }
+        .badge-orange { background: #ffedd5; color: #ea580c; border-color: #fed7aa; }
+        .badge-green { background: #d1fae5; color: #10b981; border-color: #a7f3d0; }
+
+        .table-custom { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; font-size: 0.9rem; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+        .table-custom th { padding: 12px; text-align: left; background: #f1f5f9; border-bottom: 2px solid #cbd5e1; color: var(--text-dark); }
+        .table-custom td { padding: 12px; border-bottom: 1px solid #e2e8f0; color: #475569; transition: background 0.2s; }
+        .table-custom tr:hover td { background: #f8fafc; }
+
+        .grid-3 div { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .grid-3 div:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.06); }
+
+        /* REFACTORED FOOTER */
+        .footer-note { 
+            /* margin-top: auto combined with flex-direction: column dynamically forces this to the bottom without absolute positioning */
+            margin-top: auto; 
+            border-top: 1px solid #e2e8f0; 
+            padding-top: 5mm; 
+            display: flex; 
+            justify-content: space-between; 
+            font-size: 0.8rem; 
+            color: #94a3b8; 
+            background: white; 
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page cover-page">
+        <div class="cover-content-wrapper">
+            <img src="https://cdn-icons-png.flaticon.com/512/2942/2942821.png" alt="Logo" class="cover-logo">
+            <h1 class="cover-title">CiviSync Platform</h1>
+            <p class="cover-subtitle">Official Documentation & System Architecture</p>
+            <div class="cover-author">Developed by HACK OVERFLOW</div>
+        </div>
+        <p style="position: absolute; bottom: 20mm; color: #64748b; font-size: 0.9rem; z-index: 2; font-weight: 500;">Version 1.0.0 | Smart City Initiative</p>
+    </div>
+
+    <div class="page">
+        <div class="content">
+            <span class="badge">Platform Overview</span>
+            <h2>Executive Summary</h2>
+            <p>CiviSync is a next-generation civic technology platform designed to bridge the critical gap between citizens, municipal authorities, and community NGOs. By utilizing smart automation, real-time geographic tracking, and unparalleled budget transparency, CiviSync eliminates bureaucratic bottlenecks and empowers communities to directly improve their urban environment.</p>
+
+            <h2 style="margin-top: 2rem;">Multi-Tier Role Architecture</h2>
+            <p>CiviSync dynamically adapts its UI, capabilities, and database read/write permissions based on the user's role. This is managed securely via Supabase Authentication.</p>
+            
+            <table class="table-custom">
+                <tr>
+                    <th style="width: 25%;">Role Type</th>
+                    <th>Access & Capabilities</th>
+                </tr>
+                <tr>
+                    <td><strong>Citizen</strong></td>
+                    <td>Report issues, upvote community reports, earn Civic Points, redeem rewards, view maps, and pledge NGO volunteer support.</td>
+                </tr>
+                <tr>
+                    <td><strong>Authority Admin</strong></td>
+                    <td>Municipal access to update issue statuses, manage department budgets, view statistical analytics, and generate PDF action reports.</td>
+                </tr>
+                <tr>
+                    <td><strong>State Government</strong></td>
+                    <td>High-level portal to review SLA-breached issues, track multi-level escalations, and issue digital showcause notices.</td>
+                </tr>
+                <tr>
+                    <td><strong>Super Admin</strong></td>
+                    <td>Root-level access to the immutable Audit Trail, logging every database transaction, status change, and user registration globally.</td>
+                </tr>
+            </table>
+
+            <h2>Authentication & Security</h2>
+            <div class="feature-box">
+                <h4>Dual-Layer Login Engine</h4>
+                <p>Users can access the system via traditional passwords, secure Social OAuth (Google, Facebook, LinkedIn integrations), or via our robust EmailJS-powered "Passwordless OTP" system.</p>
+            </div>
+            <div class="feature-box">
+                <h4>Anti-Freeze Failsafes</h4>
+                <p>The login engine features custom-built `Promise.race()` timeouts. If the database connection drops or browser limits are reached, the system intelligently defaults to a local bypass mode to ensure authorities are never locked out of critical infrastructure.</p>
+            </div>
+
+            <div class="footer-note"><span>CiviSync Platform Documentation</span><span>Page 1</span></div>
+        </div>
+    </div>
+
+    <div class="page">
+        <div class="content">
+            <span class="badge badge-purple">Citizen Experience</span>
+            <h2>The Reporting Workflow</h2>
+            <p>We engineered the reporting process to be as frictionless as possible, ensuring citizens can log an issue in under 30 seconds.</p>
+            
+            <ul class="step-list">
+                <li>
+                    <strong>Intelligent Geo-Uplink</strong>
+                    <p>The web app utilizes the HTML5 Geolocation API to scan satellites and lock onto the user's exact coordinates. This eliminates the need for manual address typing and ensures crews are dispatched to precise lat/lng locations.</p>
+                </li>
+                <li>
+                    <strong>AI Categorization & Voice Dictation</strong>
+                    <p>Users can dictate their issue using the integrated Web Speech API. As they speak, local AI algorithms parse keywords (e.g., "pothole", "wire", "pipe") to automatically lock the category and route the ticket to the correct department.</p>
+                </li>
+                <li>
+                    <strong>Media Compression</strong>
+                    <p>Client-side HTML Canvas rendering is used to immediately compress photographic evidence before upload, saving bandwidth and database storage costs.</p>
+                </li>
+            </ul>
+
+            <h2 style="margin-top: 1rem;">Community Engagement</h2>
+            <div class="grid-2">
+                <div class="feature-box">
+                    <h4>Interactive Leaflet Maps</h4>
+                    <p>All reported issues are plotted on a live map. If an issue is marked as 'In Progress', citizens can watch an animated maintenance truck moving toward the location.</p>
+                </div>
+                <div class="feature-box">
+                    <h4>Upvote Prioritization</h4>
+                    <p>Citizens can "Upvote" existing issues rather than creating duplicates. High upvotes artificially increase the priority level of a ticket.</p>
+                </div>
+            </div>
+
+            <div class="feature-box">
+                <h4>Local CiviBot Assistant</h4>
+                <p>A floating, rule-based chatbot is available on all citizen screens. CiviBot can answer FAQs, provide direct links to the NGO Hub, and rapidly navigate the user to different tools without touching the navigation bar.</p>
+            </div>
+            <div class="feature-box">
+                <h4>Accessibility & Localization</h4>
+                <p>The platform features a heavily customized Google Translate integration masked behind a sleek globe UI, allowing non-native speakers to navigate the entire app instantly.</p>
+            </div>
+
+            <div class="footer-note"><span>CiviSync Platform Documentation</span><span>Page 2</span></div>
+        </div>
+    </div>
+
+    <div class="page">
+        <div class="content">
+            <span class="badge badge-purple">Community Impact</span>
+            <h2>Gamification: Civic Points System</h2>
+            <p>To incentivize proactive community behavior, CiviSync includes a comprehensive gamification economy linked directly to the user's database profile.</p>
+
+            <div class="grid-3">
+                <div style="background: #f8fafc; padding: 1.5rem 1rem; border-radius: 8px; text-align: center; border: 1px solid #e2e8f0; cursor: pointer;">
+                    <div style="font-size: 2rem; margin-bottom: 10px;">📝</div>
+                    <strong>Report Issue</strong><br><span style="color: var(--success); font-weight: bold;">+10 Points</span>
+                </div>
+                <div style="background: #f8fafc; padding: 1.5rem 1rem; border-radius: 8px; text-align: center; border: 1px solid #e2e8f0; cursor: pointer;">
+                    <div style="font-size: 2rem; margin-bottom: 10px;">🤝</div>
+                    <strong>Adopt Project</strong><br><span style="color: var(--success); font-weight: bold;">+50 Points</span>
+                </div>
+                <div style="background: #f8fafc; padding: 1.5rem 1rem; border-radius: 8px; text-align: center; border: 1px solid #e2e8f0; cursor: pointer;">
+                    <div style="font-size: 2rem; margin-bottom: 10px;">🏆</div>
+                    <strong>Unlock Badges</strong><br><span style="color: var(--primary); font-weight: bold;">At 500 Points</span>
+                </div>
+            </div>
+
+            <p><strong>Reward Redemption:</strong> Points are not just for show. Users can navigate to the Points Hub and redeem their balance for real-world municipal perks, such as a "1-Day Free Metro Pass" or "Premium Library Access." Redeeming deducts points and updates the immutable point history ledger.</p>
+            <p><strong>Public Leaderboard:</strong> A global leaderboard ranks the most active citizens and NGOs, fostering healthy competition among community members to keep their neighborhoods clean.</p>
+
+            <h2 style="margin-top: 2rem;">The NGO & Partner Hub</h2>
+            <p>The most unique aspect of CiviSync is how it handles municipal failures. When a government runs out of money, standard systems simply delete or ignore the issue. CiviSync tags it as "Budget Constrained" and routes it to the public NGO Hub.</p>
+
+            <div class="feature-box" style="border-color: var(--accent);">
+                <h4 style="color: var(--accent);">Community Adoption Form</h4>
+                <p>Private citizens, local businesses, or registered NGOs can view unfunded map issues and click "Volunteer / Adopt". They can pledge financial donations, raw materials, or physical manpower. The system then automatically emails the proposal directly to the municipal authority via EmailJS, bridging private resources with public needs.</p>
+            </div>
+
+            <div class="footer-note"><span>CiviSync Platform Documentation</span><span>Page 3</span></div>
+        </div>
+    </div>
+
+    <div class="page">
+        <div class="content">
+            <span class="badge badge-orange">Authority Admin Portal</span>
+            <h2>Municipal Management</h2>
+            <p>The Authority Dashboard provides a control center for city officials to manage incoming tickets, allocate budgets, and update the public.</p>
+
+            <div class="feature-box" style="border-left-color: #f59e0b;">
+                <h4 style="color: #b45309;">Live Metric Cards & HP Tracking</h4>
+                <p>The dashboard displays real-time counts of Total, Pending, and Resolved issues. It features a dedicated "High Priority" list that constantly floats critical issues (like broken drainage near schools) to the top of the queue.</p>
+            </div>
+
+            <div class="feature-box" style="border-left-color: #f59e0b;">
+                <h4 style="color: #b45309;">Budget Allocation System</h4>
+                <p>Admins have access to a dedicated Budgeting panel. Here they view their total annual budget vs. allocated funds. They can review issues tagged as "Pending Budget" and click "Approve Funds." This updates the database, changes the status to 'In Progress', and updates the timeline for the citizen.</p>
+            </div>
+
+            <h2 style="margin-top: 2rem;">Data Analytics & Reporting</h2>
+            <p>To assist in quarterly reviews and resource allocation, CiviSync features a deeply integrated Analytics Engine powered by Chart.js.</p>
+
+            <div class="grid-2">
+                <div style="background: #f8fafc; padding: 1.25rem; border-radius: 8px; border: 1px solid #e2e8f0; transition: all 0.3s ease;" onmouseover="this.style.borderColor='#cbd5e1'" onmouseout="this.style.borderColor='#e2e8f0'">
+                    <strong>Visual Datasets</strong>
+                    <p style="font-size: 0.85rem; margin-top: 5px;">Includes Status Doughnut charts, Priority Pie charts, Department Bar graphs, and a 7-day Line graph showing resolution trends.</p>
+                </div>
+                <div style="background: #f8fafc; padding: 1.25rem; border-radius: 8px; border: 1px solid #e2e8f0; transition: all 0.3s ease;" onmouseover="this.style.borderColor='#cbd5e1'" onmouseout="this.style.borderColor='#e2e8f0'">
+                    <strong>Dynamic Client-Side PDFs</strong>
+                    <p style="font-size: 0.85rem; margin-top: 5px;">Admins can instantly generate and download formatted PDF "Escalation Reports" using html2pdf.js for offline physical meetings.</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 1rem;">Public Transparency Meter</h3>
+            <p>To build trust, certain admin metrics are pushed to the public Transparency Page. Citizens can see the city's "Average Resolution Time", the "Best Performing Department", and exactly which neighborhoods are suffering the most delays.</p>
+
+            <div class="footer-note"><span>CiviSync Platform Documentation</span><span>Page 4</span></div>
+        </div>
+    </div>
+
+    <div class="page">
+        <div class="content">
+            <span class="badge badge-green">Government & System Security</span>
+            <h2>Automated Escalation Matrix</h2>
+            <p>CiviSync ensures no issue is ever forgotten by employing a strict, time-based Service Level Agreement (SLA) cron-engine.</p>
+
+            <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem; box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.1);">
+                <h4 style="color: #ef4444; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+                    <span style="font-size: 1.2rem;">⚠️</span> The Government Action Portal
+                </h4>
+                <p style="font-size: 0.9rem; margin-bottom: 10px;">When an issue breaches 7 days (Level 2) or 15 days (Level 3), it is automatically ripped from the local authority dashboard and pushed to the State-level Government Portal.</p>
+                <p style="font-size: 0.9rem; margin-bottom: 0;"><strong>Showcause Automation:</strong> From this portal, state officials can generate automated, legally-formatted "Showcause Notice" PDFs, which are immediately emailed to the negligent local department demanding answers.</p>
+            </div>
+
+            <h2>Citizen Legal Empowerment (RTI)</h2>
+            <p>If an issue surpasses a massive delay (e.g., 30+ days), the platform unlocks a hidden feature for the citizen who reported it: <strong>File RTI Draft</strong>. With one click, CiviSync generates a fully formatted Right To Information Act (RTI) PDF draft containing their issue ID and coordinates, ready to be mailed to the courts.</p>
+
+            <h2 style="margin-top: 2rem;">Super Admin & Immutable Logging</h2>
+            <div class="feature-box" style="border-left-color: #10b981;">
+                <h4 style="color: #047857;">Central User Management</h4>
+                <p>The Super Admin dashboard provides a birds-eye view of every registered user in the database, displaying their Name, Email, assigned RBAC Role, and Total Points.</p>
+            </div>
+            <div class="feature-box" style="border-left-color: #10b981;">
+                <h4 style="color: #047857;">Live Audit Trail</h4>
+                <p>Transparency applies to the administrators as well. Every critical action—logging in, changing an issue status, approving funds, or manual escalation—is logged in the `audit_logs` database table. The Super Admin panel streams this feed live, ensuring perfect administrative accountability.</p>
+            </div>
+
+            <div class="footer-note"><span>CiviSync Platform Documentation</span><span>Page 5</span></div>
+        </div>
+    </div>
+
+    <div class="page">
+        <div class="content">
+            <span class="badge" style="background: #f1f5f9; color: #475569; border-color: #cbd5e1;">Developer Documentation</span>
+            <h2>Technical Stack & Dependencies</h2>
+            <p>CiviSync is built as a lightweight, lightning-fast Single Page Application (SPA) natively utilizing the browser's capabilities alongside powerful remote BaaS (Backend-as-a-Service) APIs.</p>
+
+            <table class="table-custom">
+                <tr>
+                    <th style="width: 25%;">Technology</th>
+                    <th>Implementation Purpose</th>
+                </tr>
+                <tr>
+                    <td><strong>Vanilla JS (ES6+)</strong></td>
+                    <td>Handles all routing, state management (`sessionStorage`), asynchronous API calls, and DOM manipulation without heavy frameworks.</td>
+                </tr>
+                <tr>
+                    <td><strong>Supabase</strong></td>
+                    <td>Provides PostgreSQL database architecture, RESTful API endpoints, and secure OAuth/Email authentication services.</td>
+                </tr>
+                <tr>
+                    <td><strong>Leaflet.js & Map Data</strong></td>
+                    <td>Renders the interactive maps, custom CSS markers, and handles the coordinate plotting for issue locations.</td>
+                </tr>
+                <tr>
+                    <td><strong>GSAP (GreenSock)</strong></td>
+                    <td>Powers the high-performance UI animations, scroll-triggered reveals, and the logic for the animated "In Progress" dispatch trucks.</td>
+                </tr>
+                <tr>
+                    <td><strong>EmailJS</strong></td>
+                    <td>Facilitates serverless email dispatching for OTPs, NGO proposals, and resolution receipts.</td>
+                </tr>
+                <tr>
+                    <td><strong>Chart.js & HTML2PDF</strong></td>
+                    <td>Renders statistical analytics and allows client-side generation of complex DOM nodes into downloadable PDF files.</td>
+                </tr>
+            </table>
+
+            <div class="footer-note"><span>CiviSync Platform Documentation</span><span>Page 6</span></div>
+        </div>
+    </div>
+
+    <div class="page">
+        <div class="content">
+            <span class="badge" style="background: #f1f5f9; color: #475569; border-color: #cbd5e1;">Platform Extensions</span>
+            
+            <h2>Integrations & Automations Panel</h2>
+            <p>The platform is designed to be easily hooked into existing city infrastructure. The Integrations Panel allows authorities to view active API webhooks.</p>
+            <ul style="list-style: disc; padding-left: 20px; color: var(--text-light); line-height: 1.8; font-size: 0.95rem; margin-bottom: 2rem;">
+                <li><strong>CRM Syncing:</strong> Syncing user emails to Mailchimp for city newsletters, or pushing NGO leads into HubSpot.</li>
+                <li><strong>Calendar Sync:</strong> Synchronizing 'In Progress' schedules to Google/Outlook Calendars for municipal repair crews.</li>
+                <li><strong>Workflow Toggles:</strong> Admins can easily toggle automated functions on and off, such as "Auto-Welcome Emails" or "Automated Event Confirmations."</li>
+            </ul>
+
+            <h2>Future Project Roadmap</h2>
+            <p>HACK OVERFLOW envisions scaling CiviSync far beyond its current web capabilities. Our roadmap for the next major versions includes:</p>
+            
+            <div class="grid-2">
+                <div class="feature-box" style="border-left-color: var(--primary);">
+                    <h4>📡 Smart City IoT Integration</h4>
+                    <p>Connecting physical city infrastructure (like smart streetlights and water pressure sensors) to automatically generate CiviSync tickets without requiring human intervention.</p>
+                </div>
+                <div class="feature-box" style="border-left-color: var(--accent);">
+                    <h4>⛓️ Blockchain Audit Trail</h4>
+                    <p>Decentralizing the municipal fund logs and timelines to guarantee 100% tamper-proof financial accountability for taxpayers.</p>
+                </div>
+                <div class="feature-box" style="border-left-color: var(--success); grid-column: span 2;">
+                    <h4 style="color: var(--success);">🎙️ Multi-Lingual Voice AI</h4>
+                    <p>Expanding the Voice Dictation feature to auto-translate regional dialects and regional languages directly to standard English for the central authority dashboards, breaking all language barriers in civic reporting.</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 4rem; text-align: center; padding: 1.5rem; background: #f8fafc; border-radius: 12px; border: 1px dashed #cbd5e1; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+                <h3 style="margin-top: 0; color: var(--primary); letter-spacing: -0.5px;">Developed with 💻 by HACK OVERFLOW</h3>
+            </div>
+
+            <div class="footer-note"><span>CiviSync Platform Documentation</span><span>Page 7</span></div>
+        </div>
+    </div>
+
+</body>
+</html>

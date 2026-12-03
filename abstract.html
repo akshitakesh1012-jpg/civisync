@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CiviSync - Project Abstract</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #10b981;
+            --bg-color: #f8fafc;
+            --text-main: #1e293b;
+            --text-light: #64748b;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        /* Header Styling */
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            margin-top: 10px;
+            font-weight: 300;
+        }
+
+        /* Section Styling */
+        section {
+            background: var(--card-bg);
+            padding: 30px 40px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--primary-color);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        section:nth-child(2) { animation-delay: 0.2s; border-left-color: var(--primary-color); }
+        section:nth-child(3) { animation-delay: 0.4s; border-left-color: var(--secondary-color); }
+        section:nth-child(4) { animation-delay: 0.6s; border-left-color: #8b5cf6; }
+        section:nth-child(5) { animation-delay: 0.8s; border-left-color: #f59e0b; }
+        section:nth-child(6) { animation-delay: 1.0s; border-left-color: #ef4444; }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: var(--text-main);
+            font-size: 1.2rem;
+            margin-top: 25px;
+        }
+
+        ul {
+            padding-left: 20px;
+            color: var(--text-light);
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        strong {
+            color: var(--text-main);
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Print formatting (strips styling for a clean PDF) */
+        @media print {
+            body { background: white; }
+            .container { margin: 0; width: 100%; max-width: 100%; }
+            header { background: white; color: black; box-shadow: none; padding: 20px 0; border-bottom: 2px solid black; border-radius: 0; }
+            .subtitle { color: #333; }
+            section { box-shadow: none; border: none; padding: 10px 0; margin-bottom: 20px; animation: none; opacity: 1; transform: none; page-break-inside: avoid;}
+            h2 { color: black; border-bottom: 1px solid black; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>CiviSync</h1>
+        <div class="subtitle">Smart City Management System</div>
+    </header>
+
+    <section>
+        <h2>1. Executive Summary</h2>
+        <p>CiviSync is a next-generation civic technology platform designed to bridge the communication gap between citizens, municipal authorities, and non-governmental organizations (NGOs). Unlike traditional complaint portals, CiviSync utilizes AI-driven routing, real-time geo-spatial mapping, and a transparent budget tracking system to ensure urban issues—ranging from infrastructure damage to utility failures—are resolved efficiently and accountably.</p>
+    </section>
+
+    <section>
+        <h2>2. Core Components & Ecosystem</h2>
+        <p>The platform operates as a multi-layered ecosystem with dedicated interfaces for four distinct stakeholder groups:</p>
+        <ul>
+            <li><strong>Citizen Portal:</strong> Empowering residents to report, track, and upvote local issues.</li>
+            <li><strong>Authority Dashboard:</strong> Providing municipal departments with tools to manage workflows, allocate budgets, and deploy maintenance crews.</li>
+            <li><strong>Government Accountability Portal:</strong> An oversight layer for state/district officials to monitor department performance and handle auto-escalated grievances.</li>
+            <li><strong>NGO Hub:</strong> A unique collaborative space where community partners can "adopt" projects that are currently stalled due to government budget constraints.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>3. Key Technical Features</h2>
+        
+        <h3>AI-Assisted Issue Uplink</h3>
+        <ul>
+            <li><strong>Intelligent Routing:</strong> Uses Natural Language Processing (NLP) to analyze issue descriptions (via text or voice) and automatically categorize them (e.g., Pothole, Sanitation, Electrical) for instant routing to the correct department.</li>
+            <li><strong>Satellite Geo-Tracking:</strong> Built-in Leaflet.js integration and GPS pinning ensure precise location reporting for maintenance crews.</li>
+        </ul>
+
+        <h3>Public Transparency Meter</h3>
+        <ul>
+            <li><strong>Budget Visibility:</strong> Citizens can see exactly why a project is delayed (e.g., "Pending Budget Constraint" or "Scheduled for Next Fiscal Cycle").</li>
+            <li><strong>Live Tracking Timeline:</strong> A vertical audit trail showing every stage of an issue, from initial report to final resolution, ensuring municipal accountability.</li>
+        </ul>
+
+        <h3>Automated Escalation System</h3>
+        <ul>
+            <li><strong>SLA Enforcement:</strong> If an issue exceeds its Service Level Agreement (SLA), the system automatically triggers Level 1-3 escalations, eventually reaching state-level officials and generating automated RTI (Right to Information) drafts or Showcause Notices.</li>
+        </ul>
+
+        <h3>Gamified Civic Engagement & Community</h3>
+        <ul>
+            <li><strong>Civic Points & Leaderboard:</strong> Citizens earn points for reporting valid issues or volunteering, which can be redeemed for city rewards like Metro passes or library access.</li>
+            <li><strong>NGO & Community Adoption:</strong> Allows NGOs to pledge funds, materials, or manpower to resolve "budget-constrained" issues, creating a hybrid model of public-private urban care.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>4. Technical Specifications</h2>
+        <ul>
+            <li><strong>Frontend:</strong> Modern, responsive UI deployed on Vercel with PWA (Progressive Web App) support for a native mobile experience.</li>
+            <li><strong>Backend & Security:</strong> Powered by Supabase (PostgreSQL) with Row Level Security (RLS) for enterprise-grade data protection.</li>
+            <li><strong>Communication:</strong> Integrated EmailJS for passwordless OTP authentication and automated notification workflows.</li>
+            <li><strong>Analytics:</strong> A dedicated Analytics Dashboard featuring issue density heatmaps and department resolution trends.</li>
+            <li><strong>Third-Party Integrations:</strong> Connectors for Mailchimp (citizen newsletters), Salesforce (NGO leads), and Google/Outlook Calendars (maintenance scheduling).</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>5. Impact and Vision</h2>
+        <p>CiviSync transforms the "passive citizen" into an "active stakeholder." By replacing bureaucratic silos with a transparent, AI-optimized, and community-inclusive platform, it aims to reduce average resolution times by over 40% and significantly increase public trust in municipal governance.</p>
+    </section>
+</div>
+
+</body>
+</html>
