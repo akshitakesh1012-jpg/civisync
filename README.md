@@ -523,10 +523,10 @@ Q4 2025 🚀  VISION
 
 | Role | Member | Superpower |
 |:----:|:-------|:-----------|
-| 👑 **Lead Developer & Visionary** | Shaurya | Full-stack architecture, three.js wizardry, product vision |
-| 🎨 **UI/UX Designer** | Ashish Chaubey | AMOLED aesthetics, design systems, motion design |
-| 💻 **Frontend Engineer** | Divyansh Sharma | React components, animation pipelines, performance tuning |
-| 🎙️ **Technical Demonstrator** | Paul | Presentation, demo orchestration, stakeholder communication |
+| 👑 **Lead Developer & Visionary** | Prakhar Verma | Full-stack architecture, three.js wizardry, product vision |
+| 🎨 **UI/UX Designer** | Dibyasha Pattanaik | AMOLED aesthetics, design systems, motion design |
+| 💻 **Frontend Engineer** | Akshita Kesharwani | React components, animation pipelines, performance tuning |
+| 🎙️ **Technical Demonstrator** | Aradhya Gupta | Presentation, demo orchestration, stakeholder communication |
 
 <br/>
 
